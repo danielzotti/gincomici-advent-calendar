@@ -1,7 +1,7 @@
 {
-  "name": "Calendario dell'Avvento by Gin Comici",
+  "name": "Calendario Avventato by Gin Comici",
   "short_name": "Avvento",
-  "description": "Calendario dell'Avvento interattivo in 16:9 funzionante offline.",
+  "description": "Calendario Avventato interattivo in 16:9 funzionante offline.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
