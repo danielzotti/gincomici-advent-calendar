@@ -1,7 +1,7 @@
 {
   "name": "gincomici-advent-calendar",
   "version": "1.0.0",
-  "description": "Calendario dell'Avvento by Gin Comici",
+  "description": "Calendario Avventato by Gin Comici",
   "private": true,
   "scripts": {
     "start": "node server.js",

@@ -174,7 +174,7 @@
     ]
   };
 
-  const DEFAULT_PLAQUE_TEXT = 'Calendario dell\'evento';
+  const DEFAULT_PLAQUE_TEXT = 'Calendario Avventato';
 
   const VALID_ICON_MODES = new Set(['random', 'custom', 'hidden']);
 
