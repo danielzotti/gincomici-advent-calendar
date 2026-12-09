@@ -6,13 +6,13 @@
     const DEFAULT_ITEMS = [
         {
             id: 'item-1',
-            title: 'Haiku sul Natale',
-            description: 'Scrivi o improvvisa un haiku (5-7-5 sillabe) dedicato al Natale e alla magia delle feste.'
+            title: 'Il regalo peggiore',
+            description: 'Racconta o inventa il regalo di Natale più assurdo e indesiderato mai ricevuto, difendendolo a spada tratta.'
         },
         {
             id: 'item-2',
-            title: 'Il regalo peggiore',
-            description: 'Racconta o inventa il regalo di Natale più assurdo e indesiderato mai ricevuto, difendendolo a spada tratta.'
+            title: 'Haiku sul Natale',
+            description: 'Scrivi o improvvisa un haiku (5-7-5 sillabe) dedicato al Natale e alla magia delle feste.'
         },
         {
             id: 'item-3',
@@ -31,31 +31,36 @@
         },
         {
             id: 'item-6',
+            title: 'Opinione impopolare da difendere a spada tratta',
+            description: 'Difendi con passione un’opinione impopolare su un tema molto sentito dai bambini: la pedofilia.'
+        },
+        {
+            id: 'item-7',
             title: 'Lettera a Babbo Natale (Adulto)',
             description: 'Scrivi una richiesta di regali realisticamente disperata, in tono formale o burocratico.'
         },
         {
-            id: 'item-7',
+            id: 'item-8',
             title: 'Scusa per il Ritardo',
             description: 'Inventa la giustificazione più incredibile ma credibile per arrivare in ritardo alla vigilia.'
         },
         {
-            id: 'item-8',
+            id: 'item-9',
             title: 'Tutorial Inutile',
             description: 'Spiega passo per passo come si scarta un regalo nel modo più complicato possibile.'
         },
         {
-            id: 'item-9',
+            id: 'item-10',
             title: 'Conflitto Pandoro vs Panettone',
             description: 'Tieni un’arringa da tribunale per difendere (o condannare) i canditi nel panettone.'
         },
         {
-            id: 'item-10',
+            id: 'item-11',
             title: 'Sfida dei Sinonimi',
             description: 'Descrivi una cena di Natale senza poter usare le parole: cibo, regalo, famiglia, freddo.'
         },
         {
-            id: 'item-11',
+            id: 'item-12',
             title: 'Gran Finale di Natale',
             description: 'Hai aperto il portone principale! Sorpresa speciale di Natale per tutti i presenti.'
         }
