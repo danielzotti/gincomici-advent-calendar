@@ -611,7 +611,7 @@
       const pageNum = index + 1;
       const badgeLink = document.createElement('a');
       badgeLink.className = 'position-badge position-badge--link';
-      badgeLink.href = `./standupper?page=${pageNum}`;
+      badgeLink.href = `./standupper.html?page=${pageNum}`;
       badgeLink.title = `Apri slide ${pageNum} su /standupper`;
       badgeLink.textContent = `#${pageNum} · ?page=${pageNum}`;
 
