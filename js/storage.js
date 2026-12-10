@@ -113,18 +113,14 @@
         },
         {
             id: 'standup-7',
-            name: 'Dino',
-        },
-        {
-            id: 'standup-8',
             name: 'Maria',
         },
         {
-            id: 'standup-9',
+            id: 'standup-8',
             name: 'Giaco',
         },
         {
-            id: 'standup-10',
+            id: 'standup-9',
             name: 'Dodo',
         }
     ];
