@@ -28,7 +28,7 @@ jobs:
       - name: Assemble static site artifact
         run: |
           mkdir -p _site
-          cp index.html configuration.html manifest.json sw.js _site/
+          cp index.html configuration.html standupper.html manifest.json sw.js _site/
           cp -r css js assets _site/
           find _site -name '.gitignore' -delete
           touch _site/.nojekyll
