@@ -20,6 +20,7 @@
         </div>
       </div>
       <div class="header-actions">
+        <a href="./standupper" class="btn btn-secondary">🎤 Apri Standupper</a>
         <a href="./index.html" class="btn btn-primary">🎄 Torna al Calendario</a>
       </div>
     </header>
@@ -146,6 +147,25 @@
 
         <textarea id="list-editor-textarea" class="field-textarea list-editor-textarea" rows="6" aria-label="Contenuto lista selezionata"></textarea>
       </div>
+    </section>
+
+    <!-- Scaletta Standupper -->
+    <section class="card standuppers-section" aria-labelledby="standuppers-heading">
+      <div class="items-header">
+        <div>
+          <h2 id="standuppers-heading">🎤 Scaletta Standupper (<span id="standuppers-count">0</span>)</h2>
+          <p class="subtitle">Gestisci i nomi, i sottotitoli opzionali e l'ordine di uscita dei comici mostrati su <code>/standupper</code>.</p>
+        </div>
+        <div class="btn-row">
+          <button id="btn-restore-standuppers" type="button" class="btn btn-ghost">Ripristina predefiniti</button>
+          <button id="btn-add-standupper" type="button" class="btn btn-primary">+ Aggiungi comico</button>
+        </div>
+      </div>
+
+      <ul id="standuppers-list" class="items-list">
+        <!-- Generato dinamicamente da js/config.js -->
+      </ul>
+      <p id="standuppers-empty-hint" class="standuppers-empty-hint" hidden>Nessun comico in scaletta. Clicca &ldquo;+ Aggiungi comico&rdquo; per iniziare.</p>
     </section>
 
     <!-- Lista Drag & Drop degli Elementi -->

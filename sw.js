@@ -1,20 +1,24 @@
-const CACHE_NAME = 'advent-calendar-pwa-v9';
+const CACHE_NAME = 'advent-calendar-pwa-v10';
 
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './configuration.html',
+  './standupper.html',
   './manifest.json',
   './css/main.css',
   './css/config.css',
+  './css/standupper.css',
   './js/storage.js',
+  './js/scene.js',
   './js/app.js',
   './js/config.js',
+  './js/standupper.js',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/brand/gin-comici-logo.png',
-    './assets/brand/gin-comici-logo-text.png'
+  './assets/brand/gin-comici-logo-text.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -95,9 +99,13 @@ self.addEventListener('fetch', (event) => {
         }
 
         if (event.request.mode === 'navigate') {
-          const fallbackPage = url.pathname.endsWith('configuration.html')
-            ? await caches.match('./configuration.html')
-            : await caches.match('./index.html');
+          let fallbackTarget = './index.html';
+          if (/\/configuration(\.html)?\/?$/.test(url.pathname)) {
+            fallbackTarget = './configuration.html';
+          } else if (/\/standupper(\.html)?\/?$/.test(url.pathname)) {
+            fallbackTarget = './standupper.html';
+          }
+          const fallbackPage = await caches.match(fallbackTarget);
           if (fallbackPage) {
             return fallbackPage;
           }

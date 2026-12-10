@@ -29,7 +29,7 @@ const server = http.createServer((req, res) => {
   }
 
   const safePath = path.normalize(pathname).replace(/^(\.\.[/\\])+/, '');
-  const filePath = path.join(ROOT_DIR, safePath);
+  let filePath = path.join(ROOT_DIR, safePath);
 
   if (!filePath.startsWith(ROOT_DIR)) {
     res.writeHead(403, { 'Content-Type': 'text/plain; charset=utf-8' });
@@ -37,12 +37,36 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  fs.stat(filePath, (err, stats) => {
-    if (err || !stats.isFile()) {
+  function resolveFile(candidatePath, callback) {
+    fs.stat(candidatePath, (err, stats) => {
+      if (!err && stats.isFile()) {
+        callback(null, candidatePath);
+        return;
+      }
+      if (!path.extname(candidatePath)) {
+        const htmlCandidate = candidatePath.replace(/[/\\]+$/, '') + '.html';
+        if (htmlCandidate.startsWith(ROOT_DIR)) {
+          fs.stat(htmlCandidate, (htmlErr, htmlStats) => {
+            if (!htmlErr && htmlStats.isFile()) {
+              callback(null, htmlCandidate);
+              return;
+            }
+            callback(err || new Error('Not Found'));
+          });
+          return;
+        }
+      }
+      callback(err || new Error('Not Found'));
+    });
+  }
+
+  resolveFile(filePath, (err, resolvedPath) => {
+    if (err || !resolvedPath) {
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
       res.end('Not Found');
       return;
     }
+    filePath = resolvedPath;
 
     const ext = path.extname(filePath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
