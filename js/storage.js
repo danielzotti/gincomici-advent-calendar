@@ -111,6 +111,45 @@
 
     const DEFAULT_PLAQUE_TEXT = 'Calendario Avventato';
 
+    const DEFAULT_STANDUPPERS = [
+        {
+            id: 'standup-1',
+            name: 'Daniel',
+        },
+        {
+            id: 'standup-2',
+            name: 'Andres',
+        },
+        {
+            id: 'standup-3',
+            name: 'Mauro',
+        },
+        {
+            id: 'standup-4',
+            name: 'Maria',
+        },
+        {
+            id: 'standup-5',
+            name: 'Ele',
+        },
+        {
+            id: 'standup-6',
+            name: 'Rosa',
+        },
+        {
+            id: 'standup-7',
+            name: 'Giaco',
+        },
+        {
+            id: 'standup-8',
+            name: 'Dodo',
+        },
+        {
+            id: 'standup-9',
+            name: 'Dino',
+        }
+    ];
+
     const VALID_ICON_MODES = new Set(['random', 'custom', 'hidden']);
 
     function cloneDefaultLists() {
@@ -130,6 +169,10 @@
             iconMode: 'random',
             customIcon: ''
         }));
+    }
+
+    function cloneDefaultStanduppers() {
+        return DEFAULT_STANDUPPERS.map((item) => ({...item}));
     }
 
     function createOrderedNumbers() {
@@ -152,6 +195,7 @@
             plaqueText: DEFAULT_PLAQUE_TEXT,
             windowOrder: shuffleArray(createOrderedNumbers()),
             items: cloneDefaultItems(),
+            standuppers: cloneDefaultStanduppers(),
             customLists: cloneDefaultLists(),
             state: {
                 openedBoxes: {},
@@ -184,6 +228,19 @@
             iconMode: sanitizeIconMode(item.iconMode),
             customIcon: typeof item.customIcon === 'string' ? item.customIcon : ''
         }));
+    }
+
+    function sanitizeStanduppers(standuppers) {
+        if (!Array.isArray(standuppers)) {
+            return cloneDefaultStanduppers();
+        }
+        return standuppers
+            .filter((entry) => entry && typeof entry === 'object')
+            .map((entry, idx) => ({
+                id: typeof entry.id === 'string' && entry.id.trim() ? entry.id.trim() : `standup-${Date.now()}-${idx}`,
+                name: typeof entry.name === 'string' ? entry.name : '',
+                subtitle: typeof entry.subtitle === 'string' ? entry.subtitle : ''
+            }));
     }
 
     function sanitizeStringArray(arr, fallback) {
@@ -219,6 +276,7 @@
         const plaqueText = typeof raw.plaqueText === 'string' ? raw.plaqueText : DEFAULT_PLAQUE_TEXT;
         const windowOrder = sanitizeWindowOrder(raw.windowOrder);
         const items = sanitizeItems(raw.items);
+        const standuppers = sanitizeStanduppers(raw.standuppers);
         const customLists = sanitizeCustomLists(raw.customLists);
 
         const rawState = raw.state && typeof raw.state === 'object' ? raw.state : {};
@@ -252,6 +310,7 @@
             plaqueText,
             windowOrder,
             items,
+            standuppers,
             customLists,
             state: {
                 openedBoxes,
@@ -461,6 +520,7 @@
             plaqueText: data.plaqueText,
             windowOrder: data.windowOrder,
             items: data.items,
+            standuppers: data.standuppers,
             customLists: data.customLists
         };
         if (includeState) {
@@ -485,7 +545,9 @@
         DEFAULT_ITEMS,
         DEFAULT_LISTS,
         DEFAULT_PLAQUE_TEXT,
+        DEFAULT_STANDUPPERS,
         getDefaultLists: cloneDefaultLists,
+        getDefaultStanduppers: cloneDefaultStanduppers,
         loadData,
         saveData,
         openBox,

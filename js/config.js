@@ -29,6 +29,12 @@
   const listEditorTextareaEl = document.getElementById('list-editor-textarea');
   const restoreCurrentListBtn = document.getElementById('btn-restore-current-list');
 
+  const standuppersListEl = document.getElementById('standuppers-list');
+  const standuppersCountEl = document.getElementById('standuppers-count');
+  const standuppersEmptyHintEl = document.getElementById('standuppers-empty-hint');
+  const addStandupperBtn = document.getElementById('btn-add-standupper');
+  const restoreStanduppersBtn = document.getElementById('btn-restore-standuppers');
+
   const LIST_META = {
     openIcons: {
       label: 'OPEN_ICONS',
@@ -65,6 +71,7 @@
   let currentData = AdventStorage.loadData();
   let activeListKey = 'openIcons';
   let draggedIndex = null;
+  let draggedStandupperIndex = null;
   let toastTimer = null;
 
   function registerServiceWorker() {
@@ -161,6 +168,10 @@
 
     // Items header hint
     itemsCountEl.textContent = String(currentData.items.length);
+    if (standuppersCountEl) {
+      const standuppers = Array.isArray(currentData.standuppers) ? currentData.standuppers : [];
+      standuppersCountEl.textContent = String(standuppers.length);
+    }
     itemsHintEl.textContent =
       currentData.mode === 'fixed'
         ? 'Modalità Casella fissa attiva: trascina gli elementi per associarli direttamente alle caselle #1–#24 e al Portone #25.'
@@ -565,12 +576,204 @@
     showToast('Nuovo elemento aggiunto.');
   });
 
+  function renderStanduppers() {
+    if (!standuppersListEl) return;
+    if (!Array.isArray(currentData.standuppers)) {
+      currentData.standuppers = AdventStorage.getDefaultStanduppers();
+    }
+
+    const list = currentData.standuppers;
+    standuppersListEl.innerHTML = '';
+
+    if (standuppersEmptyHintEl) {
+      standuppersEmptyHintEl.hidden = list.length > 0;
+    }
+
+    list.forEach((comedian, index) => {
+      const li = document.createElement('li');
+      li.className = 'item-row standupper-row';
+      li.dataset.index = String(index);
+      li.draggable = false;
+
+      const handle = document.createElement('div');
+      handle.className = 'drag-handle';
+      handle.title = 'Trascina per riordinare';
+      handle.setAttribute('aria-label', 'Trascina per riordinare');
+      handle.textContent = '☰';
+
+      handle.addEventListener('pointerdown', () => {
+        li.draggable = true;
+      });
+      handle.addEventListener('pointerup', () => {
+        li.draggable = false;
+      });
+
+      const pageNum = index + 1;
+      const badgeLink = document.createElement('a');
+      badgeLink.className = 'position-badge position-badge--link';
+      badgeLink.href = `./standupper?page=${pageNum}`;
+      badgeLink.title = `Apri slide ${pageNum} su /standupper`;
+      badgeLink.textContent = `#${pageNum} · ?page=${pageNum}`;
+
+      const fields = document.createElement('div');
+      fields.className = 'item-fields';
+
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.className = 'field-input';
+      nameInput.placeholder = 'Nome dello standup comedian...';
+      nameInput.value = comedian.name || '';
+      nameInput.setAttribute('aria-label', `Nome comico ${pageNum}`);
+      nameInput.addEventListener('input', (e) => {
+        currentData.standuppers[index].name = e.target.value;
+        persist();
+      });
+
+      const subtitleInput = document.createElement('input');
+      subtitleInput.type = 'text';
+      subtitleInput.className = 'field-input field-icon-custom';
+      subtitleInput.placeholder = 'Sottotitolo opzionale (es. @instagram, città, nota)...';
+      subtitleInput.value = comedian.subtitle || '';
+      subtitleInput.setAttribute('aria-label', `Sottotitolo comico ${pageNum}`);
+      subtitleInput.addEventListener('input', (e) => {
+        currentData.standuppers[index].subtitle = e.target.value;
+        persist();
+      });
+
+      fields.appendChild(nameInput);
+      fields.appendChild(subtitleInput);
+
+      const controls = document.createElement('div');
+      controls.className = 'item-controls';
+
+      const upBtn = document.createElement('button');
+      upBtn.type = 'button';
+      upBtn.className = 'btn-icon';
+      upBtn.title = 'Sposta su';
+      upBtn.setAttribute('aria-label', 'Sposta su');
+      upBtn.textContent = '↑';
+      upBtn.disabled = index === 0;
+      upBtn.addEventListener('click', () => moveStandupper(index, index - 1));
+
+      const downBtn = document.createElement('button');
+      downBtn.type = 'button';
+      downBtn.className = 'btn-icon';
+      downBtn.title = 'Sposta giù';
+      downBtn.setAttribute('aria-label', 'Sposta giù');
+      downBtn.textContent = '↓';
+      downBtn.disabled = index === list.length - 1;
+      downBtn.addEventListener('click', () => moveStandupper(index, index + 1));
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'btn-icon btn-icon--danger';
+      delBtn.title = 'Elimina comico';
+      delBtn.setAttribute('aria-label', 'Elimina comico');
+      delBtn.textContent = '✕';
+      delBtn.addEventListener('click', () => deleteStandupper(index));
+
+      controls.appendChild(upBtn);
+      controls.appendChild(downBtn);
+      controls.appendChild(delBtn);
+
+      li.addEventListener('dragstart', (e) => {
+        draggedStandupperIndex = index;
+        li.classList.add('is-dragging');
+        e.dataTransfer.effectAllowed = 'move';
+        e.dataTransfer.setData('text/plain', String(index));
+      });
+
+      li.addEventListener('dragend', () => {
+        li.draggable = false;
+        li.classList.remove('is-dragging');
+        standuppersListEl.querySelectorAll('.is-drag-over').forEach((el) => el.classList.remove('is-drag-over'));
+        draggedStandupperIndex = null;
+      });
+
+      li.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        if (draggedStandupperIndex === null || draggedStandupperIndex === index) return;
+        e.dataTransfer.dropEffect = 'move';
+        li.classList.add('is-drag-over');
+      });
+
+      li.addEventListener('dragleave', () => {
+        li.classList.remove('is-drag-over');
+      });
+
+      li.addEventListener('drop', (e) => {
+        e.preventDefault();
+        li.classList.remove('is-drag-over');
+        if (draggedStandupperIndex === null || draggedStandupperIndex === index) return;
+        moveStandupper(draggedStandupperIndex, index);
+      });
+
+      li.appendChild(handle);
+      li.appendChild(badgeLink);
+      li.appendChild(fields);
+      li.appendChild(controls);
+
+      standuppersListEl.appendChild(li);
+    });
+  }
+
+  function moveStandupper(fromIndex, toIndex) {
+    if (!Array.isArray(currentData.standuppers)) return;
+    if (toIndex < 0 || toIndex >= currentData.standuppers.length || fromIndex === toIndex) return;
+    const [moved] = currentData.standuppers.splice(fromIndex, 1);
+    currentData.standuppers.splice(toIndex, 0, moved);
+    persist();
+    renderStanduppers();
+  }
+
+  function deleteStandupper(index) {
+    if (!Array.isArray(currentData.standuppers)) return;
+    currentData.standuppers.splice(index, 1);
+    persist();
+    renderStanduppers();
+    showToast('Comico rimosso dalla scaletta.');
+  }
+
+  if (addStandupperBtn) {
+    addStandupperBtn.addEventListener('click', () => {
+      if (!Array.isArray(currentData.standuppers)) {
+        currentData.standuppers = [];
+      }
+      const nextNum = currentData.standuppers.length + 1;
+      currentData.standuppers.push({
+        id: `standup-${Date.now()}-${nextNum}`,
+        name: `Comico #${nextNum}`,
+        subtitle: ''
+      });
+      persist();
+      renderStanduppers();
+      const lastInput = standuppersListEl?.lastElementChild?.querySelector('.field-input');
+      if (lastInput) {
+        lastInput.focus();
+        lastInput.select();
+      }
+      showToast('Comico aggiunto alla scaletta.');
+    });
+  }
+
+  if (restoreStanduppersBtn) {
+    restoreStanduppersBtn.addEventListener('click', () => {
+      if (window.confirm('Ripristinare la scaletta predefinita dei comici?')) {
+        currentData.standuppers = AdventStorage.getDefaultStanduppers();
+        persist();
+        renderStanduppers();
+        showToast('Scaletta Standupper ripristinata ai valori predefiniti.');
+      }
+    });
+  }
+
   // Ripristina predefiniti
   restoreDefaultsBtn.addEventListener('click', () => {
     if (window.confirm('Ripristinare i 25 elementi predefiniti e resettare la configurazione attuale?')) {
       currentData = AdventStorage.saveData(AdventStorage.createDefaultData());
       renderMeta();
       renderListsEditor();
+      renderStanduppers();
       renderItems();
       showToast('Configurazione predefinita ripristinata.');
     }
@@ -608,6 +811,7 @@
         currentData = AdventStorage.importFromJSON(String(reader.result));
         renderMeta();
         renderListsEditor();
+        renderStanduppers();
         renderItems();
         showToast('Configurazione importata con successo!');
       } catch (err) {
@@ -619,6 +823,7 @@
 
   renderMeta();
   renderListsEditor();
+  renderStanduppers();
   renderItems();
   registerServiceWorker();
 })();
