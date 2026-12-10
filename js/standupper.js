@@ -91,7 +91,7 @@
       subtitleEl.hidden = true;
     }
 
-    if (hudCounterEl) hudCounterEl.textContent = 'Sul palco';
+    // if (hudCounterEl) hudCounterEl.textContent = 'Sul palco';
 
     prevBtn.disabled = currentPage <= 1;
     nextBtn.disabled = currentPage >= total;

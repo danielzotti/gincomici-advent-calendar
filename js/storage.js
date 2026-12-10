@@ -7,7 +7,7 @@
         {
             id: 'item-1',
             title: 'Il regalo peggiore',
-            description: 'Racconta o inventa il regalo di Natale più assurdo e indesiderato mai ricevuto, difendendolo a spada tratta.'
+            description: 'Racconta del regalo di Natale più assurdo e indesiderato mai ricevuto.'
         },
         {
             id: 'item-2',
@@ -22,47 +22,22 @@
         {
             id: 'item-4',
             title: 'Cose da non dire al...',
-            description: 'Elenca le frasi assolutamente da evitare durante il pranzo di Natale con i parenti.'
+            description: 'Elenca le frasi assolutamente da evitare durante una situazione, un luogo o un evento.'
         },
         {
             id: 'item-5',
             title: 'Recensione 1 stella',
-            description: 'Improvvisa una recensione indignata da 1 stella sul Natale, su Babbo Natale o sul cenone.'
+            description: 'Scrivi una recensione indignata da 1 stella sul Natale, su Babbo Natale, sul cenone.'
         },
         {
             id: 'item-6',
             title: 'Opinione impopolare da difendere a spada tratta',
-            description: 'Difendi con passione un’opinione impopolare su un tema molto sentito dai bambini: la pedofilia.'
+            description: 'Difendi con passione un’opinione impopolare su un tema molto sentito dai bambini.'
         },
         {
             id: 'item-7',
-            title: 'Lettera a Babbo Natale (Adulto)',
-            description: 'Scrivi una richiesta di regali realisticamente disperata, in tono formale o burocratico.'
-        },
-        {
-            id: 'item-8',
-            title: 'Scusa per il Ritardo',
-            description: 'Inventa la giustificazione più incredibile ma credibile per arrivare in ritardo alla vigilia.'
-        },
-        {
-            id: 'item-9',
-            title: 'Tutorial Inutile',
-            description: 'Spiega passo per passo come si scarta un regalo nel modo più complicato possibile.'
-        },
-        {
-            id: 'item-10',
-            title: 'Conflitto Pandoro vs Panettone',
-            description: 'Tieni un’arringa da tribunale per difendere (o condannare) i canditi nel panettone.'
-        },
-        {
-            id: 'item-11',
-            title: 'Sfida dei Sinonimi',
-            description: 'Descrivi una cena di Natale senza poter usare le parole: cibo, regalo, famiglia, freddo.'
-        },
-        {
-            id: 'item-12',
-            title: 'Gran Finale di Natale',
-            description: 'Hai aperto il portone principale! Sorpresa speciale di Natale per tutti i presenti.'
+            title: 'Intervista a un personaggio famoso',
+            description: 'Uno del pubblico impersona il personaggio famoso e gli altri fanno delle domande per farglielo indovinare.'
         }
     ];
 
@@ -114,7 +89,7 @@
     const DEFAULT_STANDUPPERS = [
         {
             id: 'standup-1',
-            name: 'Daniel',
+            name: 'Mauro',
         },
         {
             id: 'standup-2',
@@ -122,31 +97,35 @@
         },
         {
             id: 'standup-3',
-            name: 'Mauro',
+            name: 'Daniel',
         },
         {
             id: 'standup-4',
-            name: 'Maria',
+            name: 'Dino',
         },
         {
             id: 'standup-5',
-            name: 'Ele',
-        },
-        {
-            id: 'standup-6',
             name: 'Rosa',
         },
         {
+            id: 'standup-6',
+            name: 'Ele',
+        },
+        {
             id: 'standup-7',
-            name: 'Giaco',
+            name: 'Dino',
         },
         {
             id: 'standup-8',
-            name: 'Dodo',
+            name: 'Maria',
         },
         {
             id: 'standup-9',
-            name: 'Dino',
+            name: 'Giaco',
+        },
+        {
+            id: 'standup-10',
+            name: 'Dodo',
         }
     ];
 
